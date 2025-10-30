@@ -14,13 +14,22 @@ public class Person implements Comparable<Person> {
     @Override
     public int compareTo(Person person) {
         int lastNameResult = this.lastName.compareTo(person.lastName);
-        return lastNameResult == 0 ? this.firstName.compareTo(person.firstName) : lastNameResult;
+        if (lastNameResult != 0) {
+            return lastNameResult;
+        }
+
+        int firstNameResult = this.firstName.compareTo(person.firstName);
+        if (firstNameResult != 0) {
+            return firstNameResult;
+        }
+
+        return Integer.compare(this.age, person.age);
     }
 
     @Override
     public String toString() {
-        return firstName + " | " +
-                lastName + " | " +
+        return lastName + ", " +
+                firstName + ", " +
                 age;
     }
 }
